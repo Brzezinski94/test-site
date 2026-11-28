@@ -457,6 +457,8 @@
     transition:background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
   }
   .nav-social a::after{ display:none; }
+  .nav-social a svg{ flex:0 0 auto; display:block; overflow:visible; }
+  .nav-social a{ overflow:visible; }
   .nav-social a svg{ width:18px; height:18px; }
   .nav-social a:hover{ background:var(--ink); color:var(--white); border-color:var(--ink); transform:translateY(-2px); }
   @media (max-width:1100px){
@@ -495,9 +497,9 @@
       <li><a href="#about" data-page="about">Обо мне</a></li>
       <li><a href="#contact" data-page="contact">Контакты</a></li>
       <li class="nav-social">
-        <a id="navWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4.3A8.2 8.2 0 1 1 8.4 18.7z"/><path d="M9.3 8.9c.2 2 2 3.8 3.9 4.1l1.1-1.1-1.8-.9-.8.7a4 4 0 0 1-1.7-1.7l.7-.8-.9-1.8z"/></svg></a>
-        <a id="navTg" href="#" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.2L11 20l3-4.4 4.6 3.4z"/><path d="M9 13.2L21 4"/></svg></a>
-        <a id="navMail" href="#" target="_blank" rel="noopener" aria-label="Mail.ru" title="Mail.ru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7.5l9 6 9-6"/></svg></a>
+        <a id="navWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.2c.2 3 2.6 5.5 5.7 5.8l1.3-1.4-2.1-1-.9.8a4.6 4.6 0 0 1-1.8-1.8l.8-.9-1-2.1z"/></svg></a>
+        <a id="navTg" href="#" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.2L11 20l3-4.4 4.6 3.4z"/><path d="M9 13.2L21 4"/></svg></a>
+        <a id="navMail" href="#" target="_blank" rel="noopener" aria-label="Mail.ru" title="Mail.ru"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7.5l9 6 9-6"/></svg></a>
       </li>
     </ul>
   </nav>
