@@ -3,23 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Cg stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M32 12v38M22 51h20M14 22h36'/%3E%3Cpath d='M14 22l-7 14h14zM50 22l-7 14h14z' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E">
-<title>Ваше Имя — адвокат</title>
+<meta name="theme-color" content="#f7f7f5">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23111111'/%3E%3Ctext%20x='32'%20y='43'%20text-anchor='middle'%20font-family='Georgia,%20Times%20New%20Roman,%20serif'%20font-size='31'%20font-weight='700'%20fill='%23ffffff'%20letter-spacing='-1'%3E%D0%9A%D0%A0%3C/text%3E%3C/svg%3E">
+<title>Курбайтаев Рамазан — адвокат</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <style>
   :root{
-    --bg:#ffffff;
+    --bg:#f7f7f5;
     --ink:#111111;
     --ink-dim:#6b6a64;
     --line:rgba(17,17,17,0.12);
+    --hair:rgba(17,17,17,0.32);
     --accent:#a32b1f;
     --white:#ffffff;
     --font:'Space Grotesk', Arial, sans-serif;
   }
   *{box-sizing:border-box;}
+  html, body{ background:var(--bg); }
   body{
     margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
     -webkit-font-smoothing:antialiased;
@@ -45,14 +48,14 @@
   .site-header{
     position:fixed; top:0; left:0; right:0; z-index:100;
     display:flex; align-items:center; justify-content:space-between;
-    padding:30px 56px; background:linear-gradient(to bottom, #ffffff 60%, rgba(255,255,255,0));
+    padding:30px 56px; background:linear-gradient(to bottom, var(--bg) 60%, transparent);
   }
   .site-header, .site-header a{ color:var(--ink); }
   .brand{ display:inline-block; position:relative; z-index:3; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:opacity .25s ease; }
   .brand:hover{ opacity:0.6; }
   .brand{ font-weight:600; font-size:1.05rem; }
   .nav-toggle{
-    display:none; background:none; border:1px solid rgba(17,17,17,0.4); color:var(--ink);
+    display:none; background:none; border:1px solid var(--hair); color:var(--ink);
     width:40px; height:40px; cursor:pointer; font-size:1rem;
   }
   .site-nav ul{ list-style:none; display:flex; gap:36px; margin:0; padding:0; }
@@ -243,7 +246,7 @@
     }
     .site-nav ul{
       position:fixed; inset:0; z-index:2; width:100%; height:100dvh;
-      background:#ffffff; flex-direction:column; justify-content:center; align-items:flex-start;
+      background:var(--bg); flex-direction:column; justify-content:center; align-items:flex-start;
       padding:90px 28px 40px; gap:6px;
       opacity:0; visibility:hidden; transform:translateY(24px);
       transition:opacity .35s ease, transform .35s ease, visibility .35s;
@@ -456,12 +459,12 @@
   }
   .nav-ic{
     width:38px; height:38px; flex:0 0 38px; padding:0; margin:0; display:flex; align-items:center; justify-content:center;
-    border:1px solid rgba(17,17,17,0.3); border-radius:50%; background:transparent; color:#111111;
+    border:1px solid var(--hair); border-radius:50%; background:transparent; color:var(--ink);
     font:inherit; cursor:pointer; -webkit-appearance:none; appearance:none; -webkit-tap-highlight-color:transparent;
     transition:background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
   }
   .nav-ic svg{ display:block; width:18px; height:18px; flex:0 0 auto; overflow:visible; }
-  .nav-ic:hover{ background:#111111; color:#ffffff; border-color:#111111; transform:translateY(-2px); }
+  .nav-ic:hover{ background:var(--ink); color:var(--white); border-color:var(--ink); transform:translateY(-2px); }
   .brand{ max-width:46vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; vertical-align:middle; }
   @media (max-width:1100px){
     .site-nav ul{ gap:18px; flex-wrap:nowrap; }
@@ -472,7 +475,7 @@
   @media (max-width:900px){
     .brand{ max-width:60vw; }
     .site-nav ul li.nav-ic-row{ border-bottom:none; border-left:none; margin:28px 0 0; padding:0; width:auto; gap:14px; }
-    .site-nav ul li.nav-ic-row .nav-ic{ width:56px; height:56px; flex:0 0 56px; border-color:rgba(17,17,17,0.35); }
+    .site-nav ul li.nav-ic-row .nav-ic{ width:56px; height:56px; flex:0 0 56px; border-color:var(--hair); }
     .site-nav ul li.nav-ic-row .nav-ic svg{ width:24px; height:24px; }
   }
   /* ---------- Бургер строго справа ---------- */
@@ -485,9 +488,101 @@
   .form-note.ok{ color:#1f6b3a; }
   .form-note.err{ color:var(--accent); }
   .contact-form button[disabled]{ opacity:0.55; cursor:default; }
+  .form-title{ font-size:1.3rem; font-weight:600; letter-spacing:-0.01em; margin-bottom:6px; }
+  .contact-form select{
+    background:transparent; border:none; border-bottom:1px solid var(--line); color:var(--ink);
+    font-family:var(--font); font-size:1rem; padding:12px 0; outline:none; border-radius:0;
+    -webkit-appearance:none; appearance:none; cursor:pointer;
+    background-image:linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+    background-position:calc(100% - 14px) 50%, calc(100% - 8px) 50%; background-size:6px 6px; background-repeat:no-repeat;
+  }
+  .contact-form select:focus{ border-color:var(--accent); }
+  /* ---------- Главная: дополнительные блоки ---------- */
+  .home-stats{ display:grid; grid-template-columns:repeat(4, 1fr); gap:30px; padding-top:56px; padding-bottom:10px; }
+  .home-stats .stat b{ display:block; font-size:clamp(1.7rem, 3.2vw, 2.5rem); font-weight:700; letter-spacing:-0.02em; }
+  .home-stats .stat span{ display:block; margin-top:6px; color:var(--ink-dim); font-size:0.9rem; line-height:1.5; }
+  .home-more{ margin:26px 0 0; }
+  .home-more a{ border-bottom:1px solid var(--accent); color:var(--accent); padding-bottom:3px; font-size:0.95rem; }
+  .home-note{ margin:22px 0 0; font-size:0.85rem; color:var(--ink-dim); font-style:italic; }
+  .faq{ border-bottom:1px solid var(--line); }
+  .faq-item{ border-top:1px solid var(--line); }
+  .faq-item summary{
+    cursor:pointer; list-style:none; padding:24px 0; font-size:1.12rem; font-weight:600;
+    display:flex; justify-content:space-between; align-items:center; gap:24px;
+  }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{ content:'+'; font-size:1.6rem; font-weight:300; line-height:1; transition:transform .25s ease; flex:0 0 auto; }
+  .faq-item.is-open summary::after{ transform:rotate(45deg); }
+  .faq-body{ overflow:hidden; }
+  .faq-item summary:hover{ color:var(--accent); }
+  .faq-item summary{ transition:color .25s ease; }
+  .faq-item p{ margin:0 0 24px; color:var(--ink-dim); line-height:1.7; max-width:62ch; }
+  .home-cta-block{ margin:90px 0 120px; padding:56px 0 0; border-top:1px solid var(--line); }
+  .home-cta-block h2{ font-size:clamp(1.9rem, 4.4vw, 3.2rem); font-weight:700; letter-spacing:-0.02em; margin:0 0 18px; max-width:20ch; line-height:1.1; }
+  .home-cta-block p{ color:var(--ink-dim); line-height:1.7; max-width:54ch; margin:0 0 30px; }
+  .cta-actions{ display:flex; gap:12px; flex-wrap:wrap; }
+  .cta-btn{
+    padding:16px 30px; border:1px solid var(--ink); background:var(--ink); color:var(--white); font-size:0.95rem;
+    transition:background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .cta-btn:hover{ background:var(--accent); border-color:var(--accent); }
+  .cta-btn.line{ background:transparent; color:var(--ink); }
+  .cta-btn.line:hover{ background:var(--ink); color:var(--white); border-color:var(--ink); }
+  @media (max-width:700px){
+    .home-stats{ grid-template-columns:1fr 1fr; gap:26px 20px; padding-top:40px; }
+    .faq-item summary{ font-size:1.02rem; padding:20px 0; }
+    .home-cta-block{ margin:60px 0 90px; padding-top:40px; }
+    .cta-btn{ flex:1 1 100%; text-align:center; padding:18px; }
+  }
+  /* ---------- Стильный шрифт и живой текст ---------- */
+  :root{ --display:'Cormorant Garamond', Georgia, 'Times New Roman', serif; }
+  .brand{ font-family:var(--display); font-size:1.5rem; font-weight:700; letter-spacing:0.005em; }
+  .hero h1{
+    font-family:var(--display); font-weight:600; font-size:clamp(3rem, 8vw, 7.4rem);
+    line-height:0.98; letter-spacing:-0.01em; max-width:15ch; margin-bottom:24px;
+  }
+  .page-head h1, .contact-hero h1, .case-detail-head h1, .home-cta-block h2{
+    font-family:var(--display); font-weight:600; letter-spacing:-0.005em;
+  }
+  .page-head h1{ font-size:clamp(2.8rem, 6.4vw, 5rem); line-height:1; }
+  .contact-hero h1{ font-size:clamp(2.6rem, 6.2vw, 5rem); line-height:1.02; }
+  .case-detail-head h1{ font-size:clamp(2.4rem, 5.6vw, 4.4rem); line-height:1.04; }
+  .home-cta-block h2{ font-size:clamp(2.2rem, 5vw, 3.8rem); line-height:1.02; }
+  .home-stats .stat b{ font-family:var(--display); font-weight:700; font-size:clamp(2.3rem, 4.2vw, 3.3rem); line-height:1; }
+  .svc-cta b{ font-family:var(--display); font-weight:600; font-size:1.9rem; }
+  .w{ display:inline-block; overflow:hidden; vertical-align:top; padding:0.08em 0 0.16em; margin:-0.08em 0 -0.16em; }
+  .wi{ display:inline-block; will-change:transform; }
+  .live-line{
+    font-family:var(--display); font-style:italic; font-weight:500;
+    font-size:clamp(1.7rem, 3.6vw, 3rem); line-height:1.15; margin:0 0 36px; min-height:1.3em;
+  }
+  .live-word{ color:var(--accent); }
+  .caret{
+    display:inline-block; width:2px; height:0.85em; margin-left:5px; vertical-align:-0.08em;
+    background:var(--accent); animation:caretBlink 1s steps(2, start) infinite;
+  }
+  @keyframes caretBlink{ to{ visibility:hidden; } }
+  @media (max-width:640px){
+    .brand{ font-size:1.3rem; }
+    .hero h1{ font-size:clamp(2.5rem, 12.5vw, 3.5rem); line-height:1; margin-bottom:18px; }
+    .page-head h1{ font-size:2.8rem; }
+    .contact-hero h1{ font-size:2.3rem; }
+    .case-detail-head h1{ font-size:2.2rem; max-width:none; }
+    .live-line{ font-size:1.55rem; margin-bottom:26px; }
+  }
+  @media (prefers-reduced-motion:reduce){ .caret{ animation:none; } }
+  .page-head .live-line, .contact-hero .live-line{
+    font-size:clamp(1.4rem, 2.8vw, 2.2rem); margin:6px 0 24px;
+  }
+  .contact-hero .live-line{ margin-bottom:34px; }
+  @media (max-width:640px){
+    .page-head .live-line, .contact-hero .live-line{ font-size:1.3rem; margin-bottom:18px; }
+  }
 </style>
 </head>
 <body>
+
+
 
 <div class="transition" id="transition" aria-hidden="true">
   <div class="tp tp-a"></div>
@@ -518,7 +613,8 @@
   <!-- HOME -->
   <section class="page active" id="page-home" data-page="home">
     <div class="section-inner hero">
-      <h1 class="reveal" data-bind="tagline"></h1>
+      <h1 class="split" data-bind="tagline"></h1>
+      <div class="live-line reveal" data-live="home" aria-live="off"></div>
       <div class="hero-row reveal">
         <p class="hero-desc" data-bind="heroDesc"></p>
         <div class="hero-links">
@@ -527,6 +623,13 @@
         </div>
       </div>
       <div class="now-line reveal" data-bind="status"></div>
+    </div>
+
+    <div class="section-inner home-stats">
+      <div class="stat reveal"><b id="stYears"></b><span>лет в профессии</span></div>
+      <div class="stat reveal"><b id="stCases"></b><span>завершённых дел</span></div>
+      <div class="stat reveal"><b>24/7</b><span>на связи при задержании</span></div>
+      <div class="stat reveal"><b>1 адвокат</b><span>ведёт ваше дело от начала до конца</span></div>
     </div>
 
     <div class="section-inner">
@@ -558,13 +661,57 @@
         </div>
       </div>
     </div>
+
+    <div class="section-inner">
+      <div class="selected-label reveal">Чем я занимаюсь</div>
+      <div class="area-list reveal" id="homeAreas"></div>
+      <p class="home-more reveal"><a href="#services" data-goto="services">Все услуги и цены</a></p>
+    </div>
+
+    <div class="section-inner">
+      <div class="selected-label reveal">Если вас или близкого задержали</div>
+      <div class="approach-rows">
+        <div class="row reveal"><b>Не давайте показаний без адвоката</b><p>Статья 51 Конституции РФ даёт право не свидетельствовать против себя. Первый разговор с сотрудниками лучше вести только в присутствии защитника.</p></div>
+        <div class="row reveal"><b>Потребуйте адвоката</b><p>Задержанный вправе пользоваться помощью защитника с момента фактического задержания. Назовите фамилию адвоката или сразу позвоните мне.</p></div>
+        <div class="row reveal"><b>Ничего не подписывайте не читая</b><p>Протоколы, объяснения и согласия подписывайте только после прочтения и консультации с защитником.</p></div>
+        <div class="row reveal"><b>Позвоните как можно раньше</b><p>Чем раньше адвокат вступает в дело, тем больше возможностей повлиять на ход следствия и на меру пресечения.</p></div>
+      </div>
+      <p class="home-note reveal">Это общая информация. Она не заменяет консультацию по вашему конкретному делу.</p>
+    </div>
+
+    <div class="section-inner">
+      <div class="selected-label reveal">Как проходит работа</div>
+      <div class="approach-rows steps" id="homeSteps"></div>
+    </div>
+
+    <div class="section-inner">
+      <div class="selected-label reveal">Частые вопросы</div>
+      <div class="faq">
+        <details class="faq-item reveal"><summary>Когда нужно обращаться к адвокату по уголовному делу?</summary><div class="faq-body"><p>Как можно раньше: при вызове на допрос, обыске, задержании или возбуждении дела. На ранней стадии у защиты больше возможностей, а ошибки в первых показаниях труднее исправить.</p></div></details>
+        <details class="faq-item reveal"><summary>Что такое адвокатская тайна?</summary><div class="faq-body"><p>Всё, что вы рассказываете адвокату, защищено законом и не может быть использовано против вас. Адвокат не вправе раскрывать эти сведения без вашего согласия.</p></div></details>
+        <details class="faq-item reveal"><summary>Сколько стоит защита?</summary><div class="faq-body"><p>Стоимость зависит от стадии дела, его сложности и объёма работы. Ориентировочные цены указаны на странице «Услуги», а точная сумма фиксируется в договоре до начала работы.</p></div></details>
+        <details class="faq-item reveal"><summary>Можно ли получить консультацию по телефону?</summary><div class="faq-body"><p>Да. Первичную консультацию можно получить по телефону, в мессенджере или очно в офисе. При задержании я выезжаю к клиенту.</p></div></details>
+      </div>
+    </div>
+
+    <div class="section-inner">
+      <div class="home-cta-block reveal">
+        <h2>Нужна защита? Свяжитесь со мной.</h2>
+        <p>Отвечу в течение рабочего дня, а при задержании или срочном вызове к следователю постараюсь ответить как можно скорее.</p>
+        <div class="cta-actions">
+          <a id="homeCall" class="cta-btn" href="#">Позвонить</a>
+          <a class="cta-btn line" href="#contact" data-goto="contact">Написать письмо</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- CASES -->
   <section class="page" id="page-cases" data-page="cases">
     <div class="section-inner">
       <div class="page-head reveal">
-        <h1>Дела</h1>
+        <h1 class="split">Дела</h1>
+        <div class="live-line" data-live="cases" aria-live="off"></div>
         <p>Иллюстративные примеры из практики. Названия сторон и идентифицирующие детали изменены в соответствии с адвокатской тайной.</p>
       </div>
       <div class="case-list">
@@ -619,7 +766,7 @@
       <div class="case-detail-head">
         <a href="#cases" class="back-link reveal" id="caseBack">Все дела</a>
         <div class="case-tag reveal" id="caseTag"></div>
-        <h1 class="reveal" id="caseTitle"></h1>
+        <h1 class="split" id="caseTitle"></h1>
         <div class="case-meta reveal">
           <span id="caseYear"></span>
           <span id="caseCategory"></span>
@@ -642,7 +789,8 @@
   <section class="page" id="page-services" data-page="services">
     <div class="section-inner">
       <div class="page-head reveal">
-        <h1>Услуги</h1>
+        <h1 class="split">Услуги</h1>
+        <div class="live-line" data-live="services" aria-live="off"></div>
         <p>Стоимость указана ориентировочно. Точная цена и объём работы фиксируются в договоре до начала — после того как я изучу ваши документы.</p>
       </div>
       <div id="servicesList"></div>
@@ -660,10 +808,11 @@
   <section class="page" id="page-about" data-page="about">
     <div class="section-inner">
       <div class="page-head reveal">
-        <h1>Обо мне</h1>
+        <h1 class="split">Обо мне</h1>
+        <div class="live-line" data-live="about" aria-live="off"></div>
       </div>
       <div class="about-grid">
-        <div class="about-photo reveal">
+        <div class="about-photo photo-reveal">
           <img id="aboutPhoto" alt="" hidden>
           <span class="initials" data-bind="initials"></span>
           <span data-bind="photoCaption"></span>
@@ -708,7 +857,8 @@
   <section class="page" id="page-contact" data-page="contact">
     <div class="section-inner">
       <div class="contact-hero">
-        <h1 class="reveal">Опишите ситуацию коротко — я отвечу в течение рабочего дня.</h1>
+        <h1 class="split">Опишите ситуацию коротко — я отвечу в течение рабочего дня.</h1>
+        <div class="live-line reveal" data-live="contact" aria-live="off"></div>
       </div>
       <div class="contact-grid">
         <div class="contact-info reveal">
@@ -735,12 +885,20 @@
           </div>
         </div>
         <form class="contact-form reveal" id="contactForm" novalidate>
-          <input type="text" name="name" placeholder="Имя" autocomplete="name" required>
-          <input type="tel" name="phone" placeholder="Телефон" autocomplete="tel" required>
-          <textarea name="message" placeholder="Кратко опишите ситуацию"></textarea>
+          <div class="form-title">Написать письмо</div>
+          <input type="text" name="name" placeholder="Ваше имя" autocomplete="name" required>
+          <input type="email" name="email" placeholder="Ваша почта (для ответа)" autocomplete="email">
+          <input type="tel" name="phone" placeholder="Телефон" autocomplete="tel">
+          <select name="topic" aria-label="Тема обращения">
+            <option>Консультация по уголовному делу</option>
+            <option>Срочная защита при задержании</option>
+            <option>Гражданский или семейный вопрос</option>
+            <option>Другое</option>
+          </select>
+          <textarea name="message" placeholder="Ваше сообщение: коротко опишите ситуацию" required></textarea>
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;">
           <label class="consent"><input type="checkbox" id="consent" required> <span>Согласен на обработку персональных данных для связи со мной</span></label>
-          <button type="submit" id="formBtn">Отправить</button>
+          <button type="submit" id="formBtn">Отправить письмо</button>
           <div class="form-note" id="formNote" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -798,8 +956,8 @@
 
   /* ===== ВАШИ ДАННЫЕ: меняйте только этот блок ===== */
   const SITE = {
-    name: 'Ваше Имя Фамилия',
-    initials: 'ИФ',
+    name: 'Курбайтаев Рамазан',
+    initials: 'КР',
     city: 'Махачкала',
     tagline: 'Уголовная защита с первого допроса — до приговора и после него.',
     years: '10',
@@ -814,9 +972,17 @@
     membership: 'Ваша адвокатская палата',
     address: 'Махачкала, ул. Батырая, 11',
     phone: '+7 (000) 000-00-00',
-    email: 'm4a1_m@mail.ru',
+    email: 'yourname@mail.ru',
     hours: 'Пн–Пт, 10:00–19:00',
+    live: {
+      home:     { prefix: 'Защищаю',      words: ['на следствии', 'в суде', 'при задержании', 'при обжаловании приговора'] },
+      cases:    { prefix: 'Результаты:',  words: ['прекращение преследования', 'замена меры пресечения', 'выигранные споры'] },
+      services: { prefix: 'Помогаю с',    words: ['защитой при задержании', 'делами на следствии', 'защитой в суде', 'обжалованием приговора'] },
+      about:    { prefix: 'Принципы:',    words: ['честно о рисках', 'один адвокат на дело', 'на связи в нужный момент'] },
+      contact:  { prefix: 'Отвечу',       words: ['в течение рабочего дня', 'по телефону', 'в мессенджере', 'при задержании — сразу'] }
+    },
     photo: '',
+    web3formsKey: '',   // необязательно: ключ с web3forms.com (письма приходят сразу, без подтверждения)
     mapQuery: 'Махачкала, улица Батырая, 11',
     telegram: '@ваш_ник',
     whatsapp: '+7 (000) 000-00-00',
@@ -889,6 +1055,10 @@
   SITE.copyright = '© 2026 ' + SITE.name + ', адвокат';
   document.title = SITE.name + ' — адвокат';
   document.querySelectorAll('[data-bind]').forEach(el => { el.textContent = SITE[el.dataset.bind] || ''; });
+  function splitEl(el){
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(w => '<span class="w"><span class="wi">' + w + '</span></span>').join(' ');
+  }
+  document.querySelectorAll('.split').forEach(splitEl);
   document.getElementById('timeline').innerHTML = SITE.timeline.map(t => '<div class="row reveal"><b>' + t[0] + '</b><p>' + t[1] + '</p></div>').join('');
   document.getElementById('areas').innerHTML = SITE.areas.map(a => '<div><b>' + a[0] + '</b><span>' + a[1] + '</span></div>').join('');
   document.getElementById('steps').innerHTML = SITE.steps.map((x, i) => '<div class="row reveal"><span class="n">' + (i + 1) + '</span><p><b>' + x[0] + '</b>' + x[1] + '</p></div>').join('');
@@ -940,6 +1110,11 @@
       if(url) window.open(url, '_blank', 'noopener');
     }));
   })();
+  document.getElementById('stYears').textContent = SITE.years;
+  document.getElementById('stCases').textContent = SITE.casesCount;
+  document.getElementById('homeAreas').innerHTML = SITE.areas.map(a => '<div><b>' + a[0] + '</b><span>' + a[1] + '</span></div>').join('');
+  document.getElementById('homeSteps').innerHTML = SITE.steps.map((x, i) => '<div class="row reveal"><span class="n">' + (i + 1) + '</span><p><b>' + x[0] + '</b>' + x[1] + '</p></div>').join('');
+  document.getElementById('homeCall').href = 'tel:' + (SITE.phone || '').replace(/[^\d+]/g, '');
   /* ===== конец блока ===== */
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -950,6 +1125,19 @@
   const navLinks = document.querySelectorAll('.site-nav a[data-page]');
   const navList = document.getElementById('navList');
   const navToggle = document.getElementById('navToggle');
+  // Цветовые темы страниц: серый, белый, чёрный. Текст меняется вместе с фоном.
+  const PAGE_THEME = { bg:'rgb(247,247,245)', ink:'rgb(17,17,17)', dim:'rgb(107,106,100)', line:'rgba(17,17,17,0.12)', hair:'rgba(17,17,17,0.32)', accent:'rgb(163,43,31)', inv:'rgb(255,255,255)' };
+  // Единый светлый фон для всех страниц. Чтобы снова задать свой оттенок странице, замените её значение на отдельный объект.
+  const THEMES = { home:PAGE_THEME, cases:PAGE_THEME, services:PAGE_THEME, about:PAGE_THEME, contact:PAGE_THEME };
+  const themeOf = p => THEMES[p === 'case' ? 'cases' : p] || THEMES.home;
+  const varsOf = t => ({ '--bg':t.bg, '--ink':t.ink, '--ink-dim':t.dim, '--line':t.line, '--hair':t.hair, '--accent':t.accent, '--white':t.inv });
+  function applyTheme(p){
+    const t = themeOf(p);
+    gsap.set(document.documentElement, varsOf(t));
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content', t.bg);
+  }
+
   function setMenu(open){
     navList.classList.toggle('open', open);
     navToggle.textContent = open ? '✕' : '☰';
@@ -1009,7 +1197,23 @@
 
   function playReveal(container, afterTransition){
     const items = container.querySelectorAll('.reveal');
-    if(reduceMotion){ gsap.set(items, {opacity:1, y:0}); return; }
+    const words = container.querySelectorAll('.split .wi');
+    const photoBox = container.querySelector('.photo-reveal');
+    if(photoBox){
+      const photoImg = photoBox.querySelector('img');
+      if(reduceMotion){ gsap.set(photoBox, {clearProps:'clipPath'}); }
+      else {
+        gsap.set(photoBox, {clipPath:'inset(0% 0% 100% 0%)'});
+        gsap.set(photoImg, {scale:1.18});
+        gsap.to(photoBox, {clipPath:'inset(0% 0% 0% 0%)', duration:1.3, ease:'power3.inOut', delay:0.05});
+        gsap.to(photoImg, {scale:1, duration:1.8, ease:'power3.out', delay:0.05});
+      }
+    }
+    if(reduceMotion){ gsap.set(items, {opacity:1, y:0}); gsap.set(words, {yPercent:0}); return; }
+    if(words.length){
+      gsap.set(words, {yPercent:115});
+      gsap.to(words, {yPercent:0, duration:1.1, ease:'power4.out', stagger:0.07, delay: afterTransition ? 0.35 : 0.1});
+    }
     gsap.set(items, {opacity:0, y: afterTransition ? 70 : 24});
     gsap.to(items, {opacity:1, y:0, duration:1.0, ease:'power3.out', stagger:0.08, delay: afterTransition ? 0.45 : 0.05});
   }
@@ -1027,6 +1231,16 @@
       const items = cur.querySelectorAll('.reveal');
       gsap.killTweensOf(items);
       gsap.set(items, {opacity:1, y:0});
+      const pb = cur.querySelector('.photo-reveal');
+      if(pb){
+        const pi = pb.querySelector('img');
+        gsap.killTweensOf([pb, pi]);
+        gsap.set(pb, {clearProps:'clipPath'});
+        gsap.set(pi, {clearProps:'transform'});
+      }
+      const w = cur.querySelectorAll('.split .wi');
+      gsap.killTweensOf(w);
+      gsap.set(w, {yPercent:0});
     }
     animating = false;
   }
@@ -1045,6 +1259,7 @@
 
     if(reduceMotion){
       from.classList.remove('active'); to.classList.add('active');
+      applyTheme(page);
       playReveal(to); current = page; animating = false; return;
     }
 
@@ -1055,6 +1270,9 @@
     from.style.width = '100%';
     from.style.pointerEvents = 'none';
     from.style.zIndex = '50';
+    const fromTheme = themeOf(current);
+    const toTheme = themeOf(page);
+    Object.entries(varsOf(fromTheme)).forEach(([k, v]) => from.style.setProperty(k, v));
 
     to.classList.add('active');
     const rootEl = document.documentElement;
@@ -1077,6 +1295,22 @@
     activeTl = tl;
     tl.to(from, {opacity:0, y:-40, duration:0.45, ease:'power2.inOut'}, 0)
       .to(items, {opacity:1, y:0, duration:0.7, ease:'power3.out', stagger:0.045}, 0.1);
+    tl.to(document.documentElement, Object.assign({ duration:0.9, ease:'power2.inOut' }, varsOf(toTheme)), 0);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content', toTheme.bg);
+    const photoBox = to.querySelector('.photo-reveal');
+    if(photoBox){
+      const photoImg = photoBox.querySelector('img');
+      gsap.set(photoBox, {clipPath:'inset(0% 0% 100% 0%)'});
+      gsap.set(photoImg, {scale:1.18});
+      tl.to(photoBox, {clipPath:'inset(0% 0% 0% 0%)', duration:1.3, ease:'power3.inOut'}, 0.05);
+      tl.to(photoImg, {scale:1, duration:1.8, ease:'power3.out'}, 0.05);
+    }
+    const words = to.querySelectorAll('.split .wi');
+    if(words.length){
+      gsap.set(words, {yPercent:115});
+      tl.to(words, {yPercent:0, duration:1.0, ease:'power4.out', stagger:0.06}, 0.18);
+    }
     tl.timeScale(window.matchMedia('(max-width:700px)').matches ? 1.2 : 1);
 
     current = page;
@@ -1086,7 +1320,9 @@
     const data = casesData[id];
     if(!data) return;
     document.getElementById('caseTag').textContent = data.tag;
-    document.getElementById('caseTitle').textContent = data.title;
+    const caseTitleEl = document.getElementById('caseTitle');
+    caseTitleEl.textContent = data.title;
+    splitEl(caseTitleEl);
     document.getElementById('caseYear').textContent = data.year;
     document.getElementById('caseCategory').textContent = data.category;
     document.getElementById('caseSituation').textContent = data.situation;
@@ -1106,6 +1342,31 @@
   document.querySelectorAll('#caseBack, #caseBackBottom').forEach(el => el.addEventListener('click', e => { e.preventDefault(); navigateTo('cases'); }));
   document.querySelectorAll('.svc-cta a[data-page]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); navigateTo(el.dataset.page); }));
   document.querySelectorAll('.case-nav a[data-page]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); navigateTo(el.dataset.page); }));
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const summary = item.querySelector('summary');
+    const body = item.querySelector('.faq-body');
+    if(item.open) item.classList.add('is-open');
+    summary.addEventListener('click', e => {
+      e.preventDefault();
+      if(item._anim) item._anim.kill();
+      const dur = reduceMotion ? 0 : 0.55;
+      if(item.classList.contains('is-open')){
+        item.classList.remove('is-open');
+        item._anim = gsap.to(body, {
+          height:0, opacity:0, duration:dur * 0.8, ease:'power3.inOut',
+          onComplete: () => { item.open = false; gsap.set(body, {clearProps:'height,opacity'}); }
+        });
+      } else {
+        item.open = true;
+        item.classList.add('is-open');
+        item._anim = gsap.fromTo(body, {height:0, opacity:0}, {
+          height:'auto', opacity:1, duration:dur, ease:'power3.out',
+          onComplete: () => gsap.set(body, {clearProps:'height'})
+        });
+      }
+    });
+  });
+  document.querySelectorAll('[data-goto]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); navigateTo(el.dataset.goto); }));
   navToggle.addEventListener('click', () => setMenu(!navList.classList.contains('open')));
   document.addEventListener('keydown', e => { if(e.key === 'Escape') setMenu(false); });
   window.addEventListener('resize', () => { if(window.innerWidth > 900) setMenu(false); });
@@ -1125,7 +1386,36 @@
     document.getElementById('page-' + initial).classList.add('active');
     current = initial; setActiveNav(initial);
   }
+  applyTheme(current);
   playReveal(document.getElementById('page-' + current));
+
+  (function(){
+    document.querySelectorAll('.live-line[data-live]').forEach(line => {
+      const cfg = (SITE.live || {})[line.dataset.live];
+      if(!cfg || !cfg.words || !cfg.words.length) return;
+      line.innerHTML = '<span class="live-pre"></span> <span class="live-word"></span><span class="caret" aria-hidden="true"></span>';
+      line.querySelector('.live-pre').textContent = cfg.prefix;
+      const el = line.querySelector('.live-word');
+      const words = cfg.words;
+      const page = line.closest('.page').dataset.page;
+      if(reduceMotion){ el.textContent = words[0]; return; }
+      let wi = 0, ci = 0, deleting = false;
+      function tick(){
+        if(document.hidden || current !== page){ setTimeout(tick, 500); return; }
+        const w = words[wi];
+        if(!deleting){
+          ci++; el.textContent = w.slice(0, ci);
+          if(ci === w.length){ deleting = true; setTimeout(tick, 1800); return; }
+          setTimeout(tick, 75);
+        } else {
+          ci--; el.textContent = w.slice(0, ci);
+          if(ci === 0){ deleting = false; wi = (wi + 1) % words.length; setTimeout(tick, 350); return; }
+          setTimeout(tick, 35);
+        }
+      }
+      setTimeout(tick, 900);
+    });
+  })();
 
   const form = document.getElementById('contactForm');
   const note = document.getElementById('formNote');
@@ -1135,37 +1425,64 @@
     note.className = 'form-note';
     const data = new FormData(form);
     if(data.get('_honey')) return;                       // защита от спам-ботов
-    if(!form.checkValidity()){
-      note.textContent = 'Заполните имя и телефон и отметьте согласие на обработку данных.';
+    const hasContact = (data.get('phone') || '').trim() || (data.get('email') || '').trim();
+    if(!form.checkValidity() || !hasContact){
+      note.textContent = 'Укажите имя, сообщение, телефон или почту для ответа и отметьте согласие.';
       note.classList.add('err');
       return;
     }
     formBtn.disabled = true;
     formBtn.textContent = 'Отправляю...';
+    const topic = data.get('topic');
+    const fields = {
+      'Имя': data.get('name'),
+      'Почта': data.get('email') || '—',
+      'Телефон': data.get('phone') || '—',
+      'Тема': topic,
+      'Сообщение': data.get('message')
+    };
     try {
-      const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(SITE.email), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          'Имя': data.get('name'),
-          'Телефон': data.get('phone'),
-          'Сообщение': data.get('message') || '—',
-          _subject: 'Новая заявка с сайта: ' + SITE.name,
-          _template: 'table',
-          _captcha: 'false'
-        })
-      });
-      const out = await res.json();
-      if(!res.ok || String(out.success) !== 'true') throw new Error(out.message || 'send failed');
-      note.textContent = 'Заявка отправлена. Я свяжусь с вами в течение рабочего дня.';
+      let res, out;
+      if(SITE.web3formsKey){
+        // Web3Forms: письмо приходит сразу, без подтверждения адреса
+        res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(Object.assign({
+            access_key: SITE.web3formsKey,
+            subject: 'Новая заявка с сайта: ' + SITE.name,
+            from_name: data.get('name'),
+            email: data.get('email') || undefined,
+            botcheck: ''
+          }, fields))
+        });
+        out = await res.json();
+        if(!out.success) throw new Error(out.message || 'Web3Forms error');
+      } else {
+        // FormSubmit: при первой отправке на почту приходит письмо с подтверждением адреса
+        res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(SITE.email), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(Object.assign({
+            email: data.get('email') || undefined,
+            _subject: 'Новая заявка с сайта: ' + SITE.name,
+            _template: 'table',
+            _captcha: 'false'
+          }, fields))
+        });
+        out = await res.json();
+        if(!res.ok || String(out.success) !== 'true') throw new Error(out.message || 'FormSubmit error');
+      }
+      note.textContent = 'Письмо отправлено. Я отвечу вам в течение рабочего дня.';
       note.classList.add('ok');
       form.reset();
     } catch(err) {
-      note.textContent = 'Не удалось отправить заявку. Позвоните или напишите в мессенджер, контакты рядом.';
+      console.error('Ошибка отправки формы:', err);
+      note.textContent = 'Не удалось отправить письмо' + (err && err.message ? ' (' + err.message + ')' : '') + '. Позвоните или напишите в мессенджер, контакты рядом.';
       note.classList.add('err');
     } finally {
       formBtn.disabled = false;
-      formBtn.textContent = 'Отправить';
+      formBtn.textContent = 'Отправить письмо';
     }
   });
 })();
