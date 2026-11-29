@@ -450,33 +450,41 @@
     .footer-links{ gap:18px; }
   }
   /* ---------- Иконки связи в меню ---------- */
-  .nav-social{ display:flex; align-items:center; gap:10px; margin-left:6px; padding-left:26px; border-left:1px solid var(--line); }
-  .nav-social a{
-    width:38px; height:38px; padding:0; display:flex; align-items:center; justify-content:center;
-    border:1px solid rgba(17,17,17,0.3); border-radius:50%; color:var(--ink);
+  .nav-ic-row{
+    display:flex !important; align-items:center; gap:10px; flex:0 0 auto;
+    margin-left:6px; padding-left:24px; border-left:1px solid var(--line);
+  }
+  .nav-ic{
+    width:38px; height:38px; flex:0 0 38px; padding:0; margin:0; display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(17,17,17,0.3); border-radius:50%; background:transparent; color:#111111;
+    font:inherit; cursor:pointer; -webkit-appearance:none; appearance:none; -webkit-tap-highlight-color:transparent;
     transition:background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
   }
-  .nav-social a::after{ display:none; }
-  .nav-social a svg{ flex:0 0 auto; display:block; overflow:visible; }
-  .nav-social a{ overflow:visible; }
-  .nav-social a svg{ width:18px; height:18px; }
-  .nav-social a:hover{ background:var(--ink); color:var(--white); border-color:var(--ink); transform:translateY(-2px); }
+  .nav-ic svg{ display:block; width:18px; height:18px; flex:0 0 auto; overflow:visible; }
+  .nav-ic:hover{ background:#111111; color:#ffffff; border-color:#111111; transform:translateY(-2px); }
+  .brand{ max-width:46vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; vertical-align:middle; }
   @media (max-width:1100px){
-    .site-nav ul{ gap:24px; }
-    .nav-social{ padding-left:18px; margin-left:0; }
+    .site-nav ul{ gap:18px; flex-wrap:nowrap; }
+    .nav-ic-row{ gap:8px; padding-left:14px; margin-left:0; }
+    .nav-ic{ width:34px; height:34px; flex-basis:34px; }
+    .brand{ max-width:30vw; }
   }
   @media (max-width:900px){
-    .site-nav ul li.nav-social{ border-bottom:none; border-left:none; margin:28px 0 0; padding:0; width:auto; gap:14px; }
-    .site-nav ul li.nav-social a{
-      width:56px; height:56px; padding:0; font-size:0; display:flex; border:1px solid rgba(17,17,17,0.35);
-    }
-    .site-nav ul li.nav-social a svg{ width:24px; height:24px; }
+    .brand{ max-width:60vw; }
+    .site-nav ul li.nav-ic-row{ border-bottom:none; border-left:none; margin:28px 0 0; padding:0; width:auto; gap:14px; }
+    .site-nav ul li.nav-ic-row .nav-ic{ width:56px; height:56px; flex:0 0 56px; border-color:rgba(17,17,17,0.35); }
+    .site-nav ul li.nav-ic-row .nav-ic svg{ width:24px; height:24px; }
   }
   /* ---------- Бургер строго справа ---------- */
   @media (max-width:900px){
     .nav-toggle{ margin-left:auto; }
     .site-nav{ width:0; flex:0 0 0; overflow:visible; }
   }
+  .consent{ display:flex; gap:10px; align-items:flex-start; font-size:0.85rem; color:var(--ink-dim); line-height:1.5; cursor:pointer; }
+  .consent input{ margin-top:3px; accent-color:var(--ink); flex:0 0 auto; width:auto; border:none; padding:0; }
+  .form-note.ok{ color:#1f6b3a; }
+  .form-note.err{ color:var(--accent); }
+  .contact-form button[disabled]{ opacity:0.55; cursor:default; }
 </style>
 </head>
 <body>
@@ -496,10 +504,10 @@
       <li><a href="#services" data-page="services">Услуги</a></li>
       <li><a href="#about" data-page="about">Обо мне</a></li>
       <li><a href="#contact" data-page="contact">Контакты</a></li>
-      <li class="nav-social">
-        <a id="navWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.2c.2 3 2.6 5.5 5.7 5.8l1.3-1.4-2.1-1-.9.8a4.6 4.6 0 0 1-1.8-1.8l.8-.9-1-2.1z"/></svg></a>
-        <a id="navTg" href="#" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.2L11 20l3-4.4 4.6 3.4z"/><path d="M9 13.2L21 4"/></svg></a>
-        <a id="navMail" href="#" target="_blank" rel="noopener" aria-label="Mail.ru" title="Mail.ru"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7.5l9 6 9-6"/></svg></a>
+      <li class="nav-ic-row">
+        <button type="button" class="nav-ic" data-go="wa" aria-label="Написать в мессенджер"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="11.5" r="8.5"/><path d="M6.2 17.4L4 21l4.4-1.4"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-.8.8c-.9-.4-1.6-1.1-2-2l.8-.8-1-2z"/></svg></button>
+        <button type="button" class="nav-ic" data-go="tg" aria-label="Написать в Telegram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4L3 11l6 2.2L11 20l3-4.4 4.6 3.4z"/><path d="M9 13.2L21 4"/></svg></button>
+        <button type="button" class="nav-ic" data-go="mail" aria-label="Написать на почту"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7.5l9 6 9-6"/></svg></button>
       </li>
     </ul>
   </nav>
@@ -726,12 +734,14 @@
             <a id="btnMail" href="#" target="_blank" rel="noopener">Mail.ru</a>
           </div>
         </div>
-        <form class="contact-form reveal" id="contactForm">
-          <input type="text" placeholder="Имя" required>
-          <input type="tel" placeholder="Телефон" required>
-          <textarea placeholder="Кратко опишите ситуацию"></textarea>
-          <button type="submit">Отправить</button>
-          <div class="form-note" id="formNote"></div>
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <input type="text" name="name" placeholder="Имя" autocomplete="name" required>
+          <input type="tel" name="phone" placeholder="Телефон" autocomplete="tel" required>
+          <textarea name="message" placeholder="Кратко опишите ситуацию"></textarea>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;">
+          <label class="consent"><input type="checkbox" id="consent" required> <span>Согласен на обработку персональных данных для связи со мной</span></label>
+          <button type="submit" id="formBtn">Отправить</button>
+          <div class="form-note" id="formNote" role="status" aria-live="polite"></div>
         </form>
       </div>
 
@@ -804,7 +814,7 @@
     membership: 'Ваша адвокатская палата',
     address: 'Махачкала, ул. Батырая, 11',
     phone: '+7 (000) 000-00-00',
-    email: 'yourname@mail.ru',
+    email: 'm4a1_m@mail.ru',
     hours: 'Пн–Пт, 10:00–19:00',
     photo: '',
     mapQuery: 'Махачкала, улица Батырая, 11',
@@ -925,7 +935,10 @@
     set('linkTelegram', href.tg); set('linkWhatsapp', href.wa);
     set('btnWhatsapp', href.wa); set('btnTelegram', href.tg); set('btnMail', href.mailru);
     set('footWa', href.wa); set('footTg', href.tg); set('footMail', href.mailru);
-    set('navWa', href.wa); set('navTg', href.tg); set('navMail', href.mailru);
+    document.querySelectorAll('.nav-ic').forEach(btn => btn.addEventListener('click', () => {
+      const url = { wa: href.wa, tg: href.tg, mail: href.mailru }[btn.dataset.go];
+      if(url) window.open(url, '_blank', 'noopener');
+    }));
   })();
   /* ===== конец блока ===== */
 
@@ -1028,7 +1041,7 @@
     animating = true;
     setActiveNav(page);
     setMenu(false);
-    try { history.replaceState(null, '', '#' + page); } catch(e) {}
+    try { if(page !== 'case') sessionStorage.setItem('page', page); } catch(e) {}
 
     if(reduceMotion){
       from.classList.remove('active'); to.classList.add('active');
@@ -1102,7 +1115,11 @@
     if(document.getElementById('page-' + page)) navigateTo(page);
   });
 
-  const initial = getHash();
+  let initial = getHash();
+  if(!initial){ try { initial = sessionStorage.getItem('page') || ''; } catch(e) {} }
+  if(initial === 'case') initial = '';
+  // убираем #хеш из адресной строки, если сайт открыли по старой ссылке
+  try { if(location.hash) history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
   if(initial && document.getElementById('page-' + initial)){
     document.getElementById('page-home').classList.remove('active');
     document.getElementById('page-' + initial).classList.add('active');
@@ -1112,10 +1129,44 @@
 
   const form = document.getElementById('contactForm');
   const note = document.getElementById('formNote');
-  form.addEventListener('submit', e => {
+  const formBtn = document.getElementById('formBtn');
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    note.textContent = 'Заявка отправлена. Я свяжусь с вами в течение рабочего дня.';
-    form.reset();
+    note.className = 'form-note';
+    const data = new FormData(form);
+    if(data.get('_honey')) return;                       // защита от спам-ботов
+    if(!form.checkValidity()){
+      note.textContent = 'Заполните имя и телефон и отметьте согласие на обработку данных.';
+      note.classList.add('err');
+      return;
+    }
+    formBtn.disabled = true;
+    formBtn.textContent = 'Отправляю...';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(SITE.email), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          'Имя': data.get('name'),
+          'Телефон': data.get('phone'),
+          'Сообщение': data.get('message') || '—',
+          _subject: 'Новая заявка с сайта: ' + SITE.name,
+          _template: 'table',
+          _captcha: 'false'
+        })
+      });
+      const out = await res.json();
+      if(!res.ok || String(out.success) !== 'true') throw new Error(out.message || 'send failed');
+      note.textContent = 'Заявка отправлена. Я свяжусь с вами в течение рабочего дня.';
+      note.classList.add('ok');
+      form.reset();
+    } catch(err) {
+      note.textContent = 'Не удалось отправить заявку. Позвоните или напишите в мессенджер, контакты рядом.';
+      note.classList.add('err');
+    } finally {
+      formBtn.disabled = false;
+      formBtn.textContent = 'Отправить';
+    }
   });
 })();
 </script>
