@@ -2217,8 +2217,8 @@ html{scrollbar-color:var(--accent) var(--paper);}
     setMenu(false);
     try {
       if(page !== 'case') sessionStorage.setItem('page', page);
-      const targetHash = '#' + page;
-      if(location.hash !== targetHash) history.pushState({page}, '', targetHash);
+      // адрес остаётся чистым (без #home, #services и т.д.), кнопка «Назад» работает через history.state
+      history.pushState({page}, '', location.pathname + location.search);
     } catch(e) {}
 
     if(reduceMotion){
@@ -2345,7 +2345,7 @@ html{scrollbar-color:var(--accent) var(--paper);}
   window.addEventListener('resize', () => { if(window.innerWidth > 900) setMenu(false); });
 
   window.addEventListener('popstate', () => {
-    const page = (location.hash || '#home').slice(1);
+    const page = (history.state && history.state.page) || 'home';
     if(document.getElementById('page-' + page) && page !== current) navigateTo(page);
   });
 
@@ -2353,7 +2353,7 @@ html{scrollbar-color:var(--accent) var(--paper);}
   if(!initial){ try { initial = sessionStorage.getItem('page') || ''; } catch(e) {} }
   if(initial === 'case') initial = '';
   // убираем #хеш из адресной строки, если сайт открыли по старой ссылке
-  try { if(location.hash) history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
+  try { history.replaceState({page: (initial && document.getElementById('page-' + initial)) ? initial : 'home'}, '', location.pathname + location.search); } catch(e) {}
   if(initial && document.getElementById('page-' + initial)){
     document.getElementById('page-home').classList.remove('active');
     document.getElementById('page-' + initial).classList.add('active');
